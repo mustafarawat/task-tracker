@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: sample
+  datasource:
+    url: jdbc:mysql://localhost:3306/temp1
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+
+jwt:
+  secretKey: my_first_secret_key_created_for_the_springboot_application_for_check
+  expiration: 900000
+  refreshExpiration: 604800000
+
+server:
+  port: 8082
