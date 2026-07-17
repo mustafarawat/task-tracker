@@ -1,4 +1,4 @@
-package com.mustafa.sample.Security;
+package com.mustafa.sample.service.Security;
 
 import com.mustafa.sample.Exception.UserNotFoundExceptoion;
 import com.mustafa.sample.Repository.UserRepository;

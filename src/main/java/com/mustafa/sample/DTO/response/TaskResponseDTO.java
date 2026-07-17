@@ -14,4 +14,5 @@ public class TaskResponseDTO {
     private LocalDateTime CreatedAT;
     private LocalDateTime UpdatedAT;
     private Status status ;
+    private String username;
 }

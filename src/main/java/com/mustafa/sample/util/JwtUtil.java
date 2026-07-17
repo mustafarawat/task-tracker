@@ -46,5 +46,4 @@ public class JwtUtil {
         String extractUsername = extractUsername(token);
         return extractUsername.equals(username);
     }
-
 }

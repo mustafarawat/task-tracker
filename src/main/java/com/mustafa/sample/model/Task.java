@@ -22,5 +22,11 @@ public class Task {
     private String description;
     private LocalDateTime createdAT;
     private LocalDateTime updatedAT;
+    @Enumerated(EnumType.STRING)
     private Status status;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
 }

@@ -15,6 +15,7 @@ public class TaskMapper {
         dto.setCreatedAT(task.getCreatedAT());
         dto.setUpdatedAT(task.getUpdatedAT());
         dto.setStatus(task.getStatus());
+        dto.setUsername(task.getUser().getUsername());
         return dto;
     }
     public static Task toEntity(TaskRequestDTO dto) {
