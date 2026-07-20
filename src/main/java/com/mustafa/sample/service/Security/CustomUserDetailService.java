@@ -21,7 +21,7 @@ public class CustomUserDetailService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(@NonNull String username) throws UsernameNotFoundException {
         User user = repo.findByUsername(username).orElseThrow(
-                ()->new UserNotFoundExceptoion("user not found by the username")
+                ()->new UserNotFoundExceptoion("user not found by the username" + username)
         );
         return org.springframework.security.core.userdetails.User
                 .builder()

@@ -11,8 +11,8 @@ public interface Taskservice {
     List<TaskResponseDTO> getAllTask(int page, int size, String username);
     List<TaskResponseDTO> getTaskByStatus(Status status, String username);
     List<TaskResponseDTO> getTaskByUsername(String username);
-    TaskResponseDTO updateTask(Long id,TaskRequestDTO dto);
-    TaskResponseDTO markInProgress(Long id);
-    TaskResponseDTO markDone(Long id );
-    void deleteTask(Long id );
+    TaskResponseDTO updateTask(Long id,TaskRequestDTO dto, String username);
+    TaskResponseDTO markInProgress(Long id, String username);
+    TaskResponseDTO markDone(Long id, String username);
+    void deleteTask(Long id, String username);
 }

@@ -47,7 +47,7 @@ public class UserController {
         return service.UpdateUser(id ,dto);
     }
 
-    @GetMapping("/{username}")
+    @GetMapping("/username/{username}")
     public UserResponseDTO findByUsername(@Valid @PathVariable String username){
         return service.findByUsername(username);
     }

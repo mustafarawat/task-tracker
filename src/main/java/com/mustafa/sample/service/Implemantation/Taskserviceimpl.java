@@ -67,22 +67,20 @@ public class Taskserviceimpl implements Taskservice {
 
 
     @Override
-    public TaskResponseDTO updateTask(Long id, TaskRequestDTO dto) {
-        Task task = repo.findById(id).orElseThrow(
-                ()->new RuntimeException("id not found "+id)
+    public TaskResponseDTO updateTask(Long id, TaskRequestDTO dto, String username) {
+        Task task = repo.findByIdAndUserUsername(id, username).orElseThrow(
+                ()->new RuntimeException("Task not found")
         );
         task.setDescription(dto.getDescription());
-        task.setStatus(Status.TODO);
-        task.setCreatedAT(LocalDateTime.now());
         task.setUpdatedAT(LocalDateTime.now());
         Task SavedTask = repo.save(task);
         return TaskMapper.toDTO(SavedTask);
     }
 
     @Override
-    public TaskResponseDTO markInProgress(Long id) {
-        Task task = repo.findById(id).orElseThrow(
-                ()->new RuntimeException("Task not found by id"+id)
+    public TaskResponseDTO markInProgress(Long id, String username) {
+        Task task = repo.findByIdAndUserUsername(id, username).orElseThrow(
+                ()->new RuntimeException("Task not found")
         );
         task.setStatus(Status.IN_PROGRESS);
         task.setUpdatedAT(LocalDateTime.now());
@@ -91,9 +89,9 @@ public class Taskserviceimpl implements Taskservice {
     }
 
     @Override
-    public TaskResponseDTO markDone(Long id) {
-        Task task = repo.findById(id).orElseThrow(
-                ()->new RuntimeException("Task not found by id"+id)
+    public TaskResponseDTO markDone(Long id, String username) {
+        Task task = repo.findByIdAndUserUsername(id, username).orElseThrow(
+                ()->new RuntimeException("Task not found")
         );
         task.setStatus(Status.DONE);
         task.setUpdatedAT(LocalDateTime.now());
@@ -103,7 +101,10 @@ public class Taskserviceimpl implements Taskservice {
 
 
     @Override
-    public void  deleteTask(Long id) {
-        repo.deleteById(id);
+    public void  deleteTask(Long id, String username) {
+        Task task = repo.findByIdAndUserUsername(id, username).orElseThrow(
+                ()->new RuntimeException("Task not found")
+        );
+        repo.delete(task);
     }
 }

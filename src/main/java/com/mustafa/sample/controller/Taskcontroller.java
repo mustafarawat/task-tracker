@@ -46,22 +46,26 @@ public class Taskcontroller {
     }
     @PutMapping("/{id}")
     public TaskResponseDTO updateTask(@PathVariable Long id,@RequestBody TaskRequestDTO dto){
-        return service.updateTask(id,dto);
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        return service.updateTask(id, dto, username);
     }
 
     @PatchMapping("/{id}/in-progress")
     public TaskResponseDTO markInProgress(@PathVariable Long id){
-        return service.markInProgress(id);
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        return service.markInProgress(id, username);
     }
 
     @PatchMapping("/{id}/done")
     public TaskResponseDTO markDone(@PathVariable Long id){
-        return service.markDone(id);
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        return service.markDone(id, username);
     }
 
 
     @DeleteMapping("/{id}")
     public void deleteTask(@PathVariable Long id){
-        service.deleteTask(id);
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        service.deleteTask(id, username);
     }
 }
